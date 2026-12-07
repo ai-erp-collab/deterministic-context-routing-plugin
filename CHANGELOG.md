@@ -1,5 +1,36 @@
 # Changelog
 
+## 0.4.0 - 2026-12-06
+
+### Added
+
+- Start-cost control for the files every session reads first (root and
+  module `AGENTS.md`, `known_issues.md`, `modules.md`, the newest log
+  entries, the module `INDEX.md` and `known-issues.md`, `CLAUDE.md`-style
+  pointer files). Workspace format 3: `kb check` gains checks 18-23 (token
+  budget per file and per module start path, a line grammar per file
+  type, rules repeated from root `AGENTS.md`, module detail in the root
+  log, outdated rule wording, module rules in root `AGENTS.md`).
+- `kb budget` prints sizes; `kb budget plan` proposes where each overflow
+  line or block belongs; `kb budget apply` moves it word for word, checks
+  that no identifier or block went missing, and rolls the whole run back
+  if one did (`kb undo` reverts a run you do not want).
+- Hooks: edits to these files are checked as they happen, an over-budget
+  file that grew blocks the turn end once, and session start reports a
+  start path over budget.
+- `kb upgrade` runs migration 003: budget defaults in `.kb/config.json`,
+  an empty `known-issues.md` per module with its read line, and a shared
+  `knowledge-base/shared/known-issues/` index. It moves no content.
+
+### Fixed
+
+- `kb check` no longer deletes a line written after the health bullet in
+  `known_issues.md` when it rewrites the `## Workspace Health` section.
+- `kb upgrade` run by the workspace's own tool finishes in one command:
+  once it has replaced the `tools/kb` code, it runs the remaining steps
+  with the new code, so new migrations apply at once. A tool older than
+  0.4.0 still needs the command run a second time.
+
 ## 0.3.1 - 2026-11-09
 
 ### Fixed

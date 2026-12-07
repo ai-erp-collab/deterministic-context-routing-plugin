@@ -60,8 +60,10 @@ missing or older than 3.9.
 9. In `inventory.md`, end each line the page now covers with
    `-> <page path>`, or with `excluded: <reason>` when it deliberately
    stays out.
-10. Add or update one line for the page in the module `INDEX.md`: path
-    and the question the page answers.
+10. Add or update the page's line in the module `INDEX.md`:
+    ``- `<page>`: <question it answers>`` or
+    `- [<title>](<page>): <question>; ids: <id>`. Never a rule, symbol
+    list, or paragraph in `INDEX.md` (check 19): rules go on topic pages.
 11. Do not touch the artifact or `source-artifacts/INDEX.md`. Once the
     page names the copy in `source:`, the write hook (or the next
     `python tools/kb/kb.py fix --safe`) records the artifact as processed

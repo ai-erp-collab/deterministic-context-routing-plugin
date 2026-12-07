@@ -9,6 +9,8 @@
    each file under `source-artifacts/`, records its origin and hash in
    `source-artifacts/registry.json`, and regenerates
    `source-artifacts/INDEX.md`. The originals stay where they are.
-3. For each module, run the inventory step of the add-module skill. On a
-   large module, one module per session is a good pace; record each
-   finished module in this phase's entry before stopping.
+3. For each module, run the inventory step of the add-module skill. Go
+   on to the next module in the same session, including a large one;
+   stop early only under the context rule of the init skill (usage above
+   half), and then record each finished module in this phase's entry
+   before stopping.

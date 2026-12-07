@@ -14,9 +14,17 @@
    `AGENTS.md`: if `CLAUDE.md` does not exist, create it with the single
    line `@AGENTS.md`. If it exists and has no line equal to `@AGENTS.md`,
    append an empty line and then `@AGENTS.md`. Agents that read
-   `AGENTS.md` directly need nothing more.
+   `AGENTS.md` directly need nothing more. If the existing `CLAUDE.md`
+   holds its own rules (anything besides a title and the `@AGENTS.md`
+   line), tell the user that the integrity check expects this file to be
+   only a pointer and reports each such line as blocking, because a rule
+   kept here is invisible to other agents and drifts from `AGENTS.md`.
+   With the user's agreement, move those lines to `AGENTS.md`; lines that
+   apply to Claude Code alone go under a `## Claude-only` heading in
+   `CLAUDE.md`, which the check accepts. Without agreement, leave the
+   file as it is.
 5. Set up the integrity tool: `python tools/kb/kb.py upgrade --yes`
-   (it writes `.kb/` and puts the tool's two rules in a marked block of
+   (it writes `.kb/` and puts the tool's rules in a marked block of
    `AGENTS.md`), then `python tools/kb/kb.py doctor`. Skip this step if
    the user chose in phase 0 to continue without Python.
 6. Skills: Claude Code gets `kb` and the other skills from this plugin.

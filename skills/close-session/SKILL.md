@@ -36,21 +36,25 @@ missing or older than 3.9.
    Write the minimal entry a new session can continue from alone, ending
    with one next step concrete enough to start without asking. End it
    with the line `<!-- AGENT-SESSION-STOP -->`.
-5. Insert a short entry at the top of root `session_state.md`, in the
-   same shape as its other entries:
+5. Insert an entry at the top of root `session_state.md` following
+   `templates/session/root-session-entry.md`. For a task in one module it
+   is only the heading and the `Last active module` line; the details are
+   already in the module entry, and check 21 reports any more:
 
    ```
    ## YYYY-MM-DD - <module>: <task summary>
-   - Last active module: `<module>`.
-   - Workspace docs: <one-line summary of docs changed>.
-   - Verification: <checks run>.
-   - Next useful action: <the same next action as the module entry>.
+   - Last active module: <module>.
    <!-- AGENT-SESSION-STOP -->
    ```
+
+   Entries about cross-module or workspace-wide tasks may carry extra lines.
 6. Ask the user: "Did a recurring problem or workaround come up that
-   future tasks must know about?" If yes, add a section to
-   `known_issues.md` with **Symptom**, **Cause**, and **Required
-   handling**, written so it changes what the next agent does. Workspace
-   defects found by the check skill never go here; that skill keeps its
-   own single line.
+   future tasks must know about?" If yes, write the full entry (symptom,
+   cause, required handling, verification) on a known-issues page:
+   `knowledge-base/shared/known-issues/<topic>.md` for a workspace
+   problem, the module's `known-issues/<topic>.md` for a module problem.
+   Then add one line to `known_issues.md` (module problem: the module
+   `known-issues.md`): `- [slug](full entry): required handling`, written
+   so it changes what the next agent does. Workspace defects found by the
+   check skill never go here; that skill keeps its own single line.
 7. Never edit or delete older entries.

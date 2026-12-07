@@ -34,7 +34,15 @@ The tool covers module registry paths, links that must open by path
 of each session log), legacy `[[...]]` links, index coverage, session stop markers,
 confidence lines, required sections per page type, duplicate pages,
 evidence tracking and freshness, recipe drift, encoding, unknown source
-extensions, and the lookup index.
+extensions, the lookup index, and the files read at every start (checks
+18-23): token budgets per file and per module start path, line grammar,
+rules repeated from root `AGENTS.md`, module detail in root
+`session_state.md`, superseded rule wording, and module rules in root
+`AGENTS.md`. When the session-start line says a start path is over
+budget, or checks 18-23 list issues, report the sizes from
+`python tools/kb/kb.py budget`; the repair is the `kb` skill's
+always-read budget procedure (`kb budget plan`, then `kb budget apply`),
+never a hand move.
 
 ## Fix
 
@@ -44,5 +52,7 @@ extensions, and the lookup index.
    `unknown issue id`; exit 1). Work each of those through the `kb`
    skill (its issue-queue procedure), asking the user where the answer
    is a judgment call.
-5. Run `python tools/kb/kb.py check` again and report what is still
-   open.
+5. Run `python tools/kb/kb.py fix --safe`, then the full
+   `python tools/kb/kb.py check` without `--changed`: only a full check
+   updates `docs/checks/OPEN.md` and the health line. Report what is
+   still open.

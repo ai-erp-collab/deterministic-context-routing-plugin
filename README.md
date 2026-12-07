@@ -74,6 +74,9 @@ Once the workspace is filled in, these follow without extra setup:
   agent calls it through that module's API rather than duplicating it.
 - **Documentation as a by-product.** Knowledge pages grow out of real tasks,
   not a separate write-up project.
+- **Cheap session starts.** The files read before every task have a size
+  budget and a fixed line format; overflow moves to pages read on demand,
+  with a check that nothing was lost.
 
 ## Skills
 

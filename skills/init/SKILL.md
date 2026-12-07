@@ -50,7 +50,8 @@ Read only the reference file for the phase you are in.
 
 ## Record each phase
 
-Insert a new entry at the top of root `session_state.md`:
+After every phase, insert a new entry at the top of root `session_state.md`,
+one entry per phase even when one session runs several phases:
 
 ```
 ## YYYY-MM-DD - init phase N complete

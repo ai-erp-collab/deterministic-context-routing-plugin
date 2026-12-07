@@ -39,7 +39,12 @@ skill, which upgrades it, and stop.
 3. Copy `assets/module/` (in this skill's folder) to `modules/<module>/`
    and `assets/wiki/` to `knowledge-base/modules/<module>/`. In the copied
    files replace `ExampleModule` and `example-module` with the module
-   name. Write the purpose into the module `idea.md`.
+   name. Write the purpose into the module `idea.md`. The copy includes
+   the module `known-issues.md` (one line per recurring module problem,
+   read at every start), its line in the module `INDEX.md`, and the read
+   line for it in the module `AGENTS.md`. Add module rules to the module
+   `AGENTS.md` only when they differ from root `AGENTS.md`: a repeated
+   root rule is reported (check 20) and removed by `kb fix --safe`.
 4. In `modules/<module>/session_state.md`, replace the template entry with
    a first entry: module registered, sources listed, next action
    "inventory". End it with `<!-- AGENT-SESSION-STOP -->`.
