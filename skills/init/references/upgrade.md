@@ -12,8 +12,8 @@ missing or older than 3.9 (the tool needs Python 3.9 or later).
 
 1. Preview: `python -B "<kb>" upgrade --dry-run --root "<workspace>"`
    (quote both paths; `-B` keeps Python cache files out of the plugin).
-   - "up to date": nothing to do. Tell the user setup is finished and
-     stop.
+   - "up to date": no files or migrations to apply; go on with step 5
+     (the workspace can still be over its always-read budget).
    - Otherwise it prints a plan: files to add or replace, project-edited
      files that get a `<file>.new` beside them, the managed block in the
      rules files, hook entries to merge, data migrations, legacy
@@ -30,26 +30,43 @@ missing or older than 3.9 (the tool needs Python 3.9 or later).
 3. When the user approves, run the same command with the answers and
    `--yes` instead of `--dry-run`. It snapshots the workspace into
    `.kb/backups/` first and can resume if interrupted.
-4. List every `<file>.new` for the user. Each one needs a manual merge
-   into its file, keeping the project's edits; then the `.new` file is
-   deleted.
-5. Run `python tools/kb/kb.py check` in the workspace and report its
-   summary.
-6. Claude Code gets `kb` and the other skills from this plugin. Codex,
+
+The user asked for the upgrade, so finish the whole job in this session
+without handing steps back to them. Ask only where a line below says
+**ASK**.
+
+4. Merge every `<file>.new` yourself. Read both versions, keep the
+   project's edits, bring in what the shipped version adds, write the
+   result to the file and delete the `.new`. **ASK** only when both
+   versions change the same lines in ways that cannot both stand.
+5. From the workspace root run `python tools/kb/kb.py fix --safe`, then
+   `python tools/kb/kb.py check`.
+6. If the check lists issues 18-23 or `python tools/kb/kb.py budget`
+   shows a file or start path over budget, run the always-read repair
+   now: the `kb` skill's always-read budget procedure, all of its
+   steps, including the second plan pass. Decide the flagged plan items
+   yourself; **ASK** only about an item you cannot place.
+7. Fix the remaining check issues that have one clear fix; list the
+   rest.
+8. Report to the user in a few lines: version before and after, files
+   merged, start path sizes before and after, issues left, and the undo
+   commands (`kb undo <run-id>` for a budget run,
+   `kb upgrade --rollback` for the whole upgrade).
+9. Claude Code gets `kb` and the other skills from this plugin. Codex,
    Cursor, OpenCode, Antigravity and Hermes read `.agents/skills/` as
    project skills (Hermes after `hermes skills trust`). Codex users:
    tell them to trust the project hooks with `/hooks`. Old `skills/` and
-   `.codex/skills/` copies are moved or removed by the upgrade; any it
-   kept are listed as `kept ...` lines — merge and delete them.
+   `.codex/skills/` copies are moved or removed by the upgrade; merge any
+   it kept (listed as `kept ...` lines) the same way as in step 4.
 
 Record the upgrade at the top of root `session_state.md`:
 
 ```
 ## YYYY-MM-DD - workspace upgraded
 - Last active module: `<module, or none>`.
-- Workspace docs: <files added; .new files left to merge>.
+- Workspace docs: <version before -> after; files merged; budget runs>.
 - Verification: <kb check summary line>.
-- Next useful action: <merge .new files, or the next real task>.
+- Next useful action: <open issues, or the next real task>.
 <!-- AGENT-SESSION-STOP -->
 ```
 

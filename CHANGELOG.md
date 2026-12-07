@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.4.1 - 2026-12-07
+
+### Changed
+
+- "Upgrade the workspace" now does the whole job in one request: after
+  the approved upgrade the agent merges the `.new` files itself, runs
+  `kb fix --safe` and `kb check`, repairs the always-read budget when it
+  is exceeded, and reports what changed and how to undo it. It asks only
+  about a conflicting merge or a plan item it cannot place. An
+  up-to-date workspace still gets the check and the budget repair.
+
 ## 0.4.0 - 2026-12-06
 
 ### Added

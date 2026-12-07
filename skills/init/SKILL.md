@@ -1,6 +1,6 @@
 ---
 name: init
-description: Use when the user asks to set up, bootstrap, or resume setting up a context-routing workspace in a repository, for example "turn this repo into a context-routing workspace". Runs a phased, resumable bootstrap. Not for adding one module to an existing workspace (use add-module) and not for routine work in a finished workspace.
+description: Use when the user asks to set up, bootstrap, or resume setting up a context-routing workspace in a repository, for example "turn this repo into a context-routing workspace", or to upgrade an existing one. Runs a phased, resumable bootstrap. Not for adding one module to an existing workspace (use add-module) and not for routine work in a finished workspace.
 ---
 
 # Init
